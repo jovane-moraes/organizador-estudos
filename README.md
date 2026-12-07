@@ -43,3 +43,9 @@ código do app. As regras estão todas em `supabase/schema.sql`.
 ## O que eu aprendi
 
 <!-- Escreva aqui o que você aprendeu construindo este projeto. -->
+## O que eu aprendi
+
+- **Como um app completo funciona:** tela (Next.js), servidor e banco de dados (Supabase) trabalham juntos. Quando clico em "Adicionar", o estudo vai da tela até o banco e volta com a confirmação.
+- **Como proteger chaves:** as chaves do Supabase ficam no `.env.local`, e o `.gitignore` impede que elas vão para o GitHub.
+- **RLS (Row Level Security):** é uma regra dentro do banco que faz cada pessoa ver só os próprios estudos. Testei com 2 usuários e confirmei que um não vê os dados do outro.
+- **Como dirigir um agente de código:** escrevi o CLAUDE.md (regras) e o SPEC.md (planta), revisei o plano antes de aprovar e aprovei cada permissão manualmente.
