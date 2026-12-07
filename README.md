@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Organizador de Estudos
 
-## Getting Started
+Um app simples para anotar o que você está estudando: título, matéria e se
+já concluiu ou não. Cada pessoa só vê os próprios estudos.
 
-First, run the development server:
+## Telas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Entrar** (`/entrar`) e **Criar conta** (`/criar-conta`) — e-mail e senha.
+- **Meus estudos** (`/estudos`) — só para quem está logado. Dá para
+  adicionar, marcar como concluído, excluir e sair.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como rodar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Instale as dependências:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Crie a tabela no Supabase: abra o painel do seu projeto, vá em
+   **SQL Editor**, cole o conteúdo de `supabase/schema.sql` e clique em
+   **Run**.
 
-To learn more about Next.js, take a look at the following resources:
+3. Confira se o arquivo `.env.local` tem as duas chaves do seu projeto
+   Supabase (`NEXT_PUBLIC_SUPABASE_URL` e
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Rode o servidor:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. Abra [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Como funciona a segurança
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A tabela `estudos` tem **RLS (Row Level Security)** ligada no banco. Isso
+quer dizer que o próprio Supabase recusa qualquer tentativa de ler, criar,
+alterar ou excluir o estudo de outra pessoa — mesmo que exista um erro no
+código do app. As regras estão todas em `supabase/schema.sql`.
+
+## O que eu aprendi
+
+<!-- Escreva aqui o que você aprendeu construindo este projeto. -->
