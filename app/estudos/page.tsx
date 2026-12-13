@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { exigirUsuario } from "@/lib/dal";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
@@ -45,14 +46,23 @@ export default async function PaginaEstudos() {
           <p className="text-sm opacity-60">{usuario.email}</p>
         </div>
 
-        <form action={sair}>
-          <button
-            type="submit"
+        <div className="flex items-center gap-2">
+          <Link
+            href="/arquivos"
             className="rounded-lg border border-black/15 px-3 py-1.5 text-sm hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
           >
-            Sair
-          </button>
-        </form>
+            Arquivos
+          </Link>
+
+          <form action={sair}>
+            <button
+              type="submit"
+              className="rounded-lg border border-black/15 px-3 py-1.5 text-sm hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10"
+            >
+              Sair
+            </button>
+          </form>
+        </div>
       </header>
 
       <FormularioAdicionar />

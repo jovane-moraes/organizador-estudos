@@ -8,6 +8,9 @@ já concluiu ou não. Cada pessoa só vê os próprios estudos.
 - **Entrar** (`/entrar`) e **Criar conta** (`/criar-conta`) — e-mail e senha.
 - **Meus estudos** (`/estudos`) — só para quem está logado. Dá para
   adicionar, marcar como concluído, excluir e sair.
+- **Meus arquivos** (`/arquivos`) — só para quem está logado. Dá para
+  enviar um PDF ou uma imagem (até 5 MB), ver a lista dos seus arquivos,
+  abrir e apagar cada um.
 
 ## Como rodar
 
@@ -39,6 +42,12 @@ A tabela `estudos` tem **RLS (Row Level Security)** ligada no banco. Isso
 quer dizer que o próprio Supabase recusa qualquer tentativa de ler, criar,
 alterar ou excluir o estudo de outra pessoa — mesmo que exista um erro no
 código do app. As regras estão todas em `supabase/schema.sql`.
+
+Os arquivos ficam num bucket **privado** chamado `arquivos` no Supabase
+Storage, e cada pessoa tem a sua própria pasta dentro dele (o nome da
+pasta é o id da conta). As políticas de RLS do Storage — também em
+`supabase/schema.sql` — só deixam cada pessoa ler, enviar ou apagar o que
+está dentro da sua própria pasta.
 
 ## O que eu aprendi
 
