@@ -3,6 +3,8 @@
 Um app simples para anotar o que você está estudando: título, matéria e se
 já concluiu ou não. Cada pessoa só vê os próprios estudos.
 
+🔗 App no ar: [organizador-estudos-omega.vercel.app](https://organizador-estudos-omega.vercel.app)
+
 ## Telas
 
 - **Entrar** (`/entrar`) e **Criar conta** (`/criar-conta`) — e-mail e senha.
@@ -12,7 +14,22 @@ já concluiu ou não. Cada pessoa só vê os próprios estudos.
   enviar um PDF ou uma imagem (até 5 MB), ver a lista dos seus arquivos,
   abrir e apagar cada um.
 
-## Como rodar
+## Como funciona o deploy
+
+O app fica no ar pela [Vercel](https://vercel.com), conectada a este
+repositório no GitHub:
+
+- Cada `push` numa branch que não é a `main` gera um **preview**: uma
+  versão de teste do app, com seu próprio link, só pra conferir se está
+  tudo certo.
+- Cada `push` na branch `main` (ou PR aceito nela) vira **produção**
+  automaticamente — é o link lá em cima que todo mundo acessa.
+
+## Como rodar (opcional, só se quiser testar no seu computador)
+
+Como o app já está no ar na Vercel, você não precisa rodar nada localmente
+para usá-lo. Esses passos são só para quem quiser rodar no próprio
+computador, por exemplo para testar mudanças no código.
 
 1. Instale as dependências:
 
@@ -49,9 +66,6 @@ pasta é o id da conta). As políticas de RLS do Storage — também em
 `supabase/schema.sql` — só deixam cada pessoa ler, enviar ou apagar o que
 está dentro da sua própria pasta.
 
-## O que eu aprendi
-
-<!-- Escreva aqui o que você aprendeu construindo este projeto. -->
 ## O que eu aprendi
 
 - **Como um app completo funciona:** tela (Next.js), servidor e banco de dados (Supabase) trabalham juntos. Quando clico em "Adicionar", o estudo vai da tela até o banco e volta com a confirmação.
