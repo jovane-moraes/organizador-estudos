@@ -11,15 +11,15 @@ import { criarClienteProxy } from "@/lib/supabase/proxy";
  * 1. Renova o cookie de sessão do Supabase. Sem isto o login expira em
  *    cerca de uma hora e você é deslogado do nada.
  *
- * 2. Redireciona rápido: quem não está logado não chega em /estudos, e quem
- *    já está logado não fica vendo a tela de entrar.
+ * 2. Redireciona rápido: quem não está logado não chega em /estudos nem em
+ *    /arquivos, e quem já está logado não fica vendo a tela de entrar.
  *
  * Importante: o item 2 é só conveniência, NÃO é a segurança do app. Quem
  * protege os dados de verdade é a RLS no banco (supabase/schema.sql) mais a
  * conferência dentro de cada Server Action.
  */
 
-const ROTAS_PROTEGIDAS = ["/estudos"];
+const ROTAS_PROTEGIDAS = ["/estudos", "/arquivos"];
 const ROTAS_DE_VISITANTE = ["/entrar", "/criar-conta"];
 
 export async function proxy(request: NextRequest) {
